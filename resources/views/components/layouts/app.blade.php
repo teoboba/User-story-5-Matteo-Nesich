@@ -12,6 +12,7 @@
         <a class="brand" href="{{ route('home') }}">Presto</a>
 
         <nav class="nav">
+            <a href="{{ route('announcements.index') }}">Tutti gli annunci</a>
             <a href="{{ route('announcements.create') }}">Inserisci annuncio</a>
 
             @auth

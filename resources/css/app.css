@@ -112,6 +112,196 @@ h1 {
     max-width: 680px;
 }
 
+.content-section {
+    display: grid;
+    gap: 28px;
+}
+
+.compact-heading {
+    display: grid;
+    gap: 8px;
+}
+
+.compact-heading h1,
+.compact-heading h2 {
+    color: #111827;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    line-height: 1;
+    margin: 0;
+}
+
+.announcement-grid {
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.announcement-card {
+    background: #ffffff;
+    border: 1px solid #e5e2d8;
+    border-radius: 8px;
+    min-height: 180px;
+    transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.announcement-card:hover {
+    border-color: #111827;
+    transform: translateY(-2px);
+}
+
+.announcement-card a {
+    display: grid;
+    gap: 16px;
+    height: 100%;
+    padding: 20px;
+}
+
+.announcement-card h2,
+.announcement-card h3 {
+    color: #111827;
+    font-size: 1.25rem;
+    line-height: 1.25;
+    margin: 0;
+}
+
+.category-pill {
+    align-self: start;
+    background: #ffff00;
+    border: 1px solid #111827;
+    border-radius: 999px;
+    color: #111827;
+    display: inline-flex;
+    font-size: 0.86rem;
+    font-weight: 800;
+    padding: 6px 10px;
+    width: fit-content;
+}
+
+.price,
+.detail-price {
+    color: #111827;
+    font-weight: 900;
+    margin: 0;
+}
+
+.price {
+    font-size: 1.15rem;
+}
+
+.secondary-link {
+    color: #111827;
+    font-weight: 900;
+    text-decoration: underline;
+    width: fit-content;
+}
+
+.empty-state {
+    align-items: flex-start;
+    background: #ffffff;
+    border: 1px solid #e5e2d8;
+    border-radius: 8px;
+    display: grid;
+    gap: 18px;
+    max-width: 620px;
+    padding: clamp(22px, 4vw, 34px);
+}
+
+.empty-state p {
+    color: #475569;
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+.pagination-wrap nav {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.detail-layout {
+    display: grid;
+    gap: 32px;
+    grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+}
+
+.placeholder-carousel {
+    display: grid;
+    gap: 16px;
+    grid-auto-columns: minmax(260px, 80%);
+    grid-auto-flow: column;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+}
+
+.placeholder-slide {
+    align-items: center;
+    aspect-ratio: 4 / 3;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 0, 0.82), rgba(255, 255, 255, 0.9)),
+        repeating-linear-gradient(45deg, #f1f5f9 0 12px, #e2e8f0 12px 24px);
+    border: 1px solid #111827;
+    border-radius: 8px;
+    display: grid;
+    justify-items: center;
+    scroll-snap-align: start;
+}
+
+.placeholder-slide span {
+    background: #ffffff;
+    border: 1px solid #111827;
+    border-radius: 999px;
+    color: #111827;
+    font-weight: 900;
+    padding: 8px 14px;
+}
+
+.detail-panel {
+    align-content: start;
+    background: #ffffff;
+    border: 1px solid #e5e2d8;
+    border-radius: 8px;
+    display: grid;
+    gap: 20px;
+    padding: clamp(24px, 4vw, 38px);
+}
+
+.detail-panel h1 {
+    font-size: clamp(2rem, 5vw, 4rem);
+}
+
+.detail-price {
+    font-size: 1.8rem;
+}
+
+.detail-meta {
+    color: #64748b;
+    display: flex;
+    flex-wrap: wrap;
+    font-weight: 700;
+    gap: 12px;
+}
+
+.description-box {
+    border-top: 1px solid #e5e2d8;
+    display: grid;
+    gap: 10px;
+    padding-top: 20px;
+}
+
+.description-box h2 {
+    color: #111827;
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.description-box p {
+    color: #334155;
+    line-height: 1.7;
+    margin: 0;
+}
+
 .primary-button {
     background: #ffff00;
     border: 1px solid #111827;
@@ -212,5 +402,9 @@ textarea {
 
     .nav {
         justify-content: flex-start;
+    }
+
+    .detail-layout {
+        grid-template-columns: 1fr;
     }
 }
