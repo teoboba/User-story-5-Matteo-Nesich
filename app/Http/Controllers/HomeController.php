@@ -10,6 +10,7 @@ class HomeController extends Controller
     public function index(): View
     {
         $latestAnnouncements = Announcement::with('category')
+            ->where('is_accepted', true)
             ->latest()
             ->take(6)
             ->get();

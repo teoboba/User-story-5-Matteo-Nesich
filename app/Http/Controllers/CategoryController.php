@@ -11,6 +11,7 @@ class CategoryController extends Controller
     {
         $announcements = $category->announcements()
             ->with('category')
+            ->where('is_accepted', true)
             ->latest()
             ->paginate(12);
 

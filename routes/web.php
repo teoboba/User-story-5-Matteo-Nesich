@@ -3,6 +3,8 @@
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\RevisorController;
+use App\Http\Controllers\WorkWithUsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -19,3 +21,27 @@ Route::get('/announcements/{announcement}', [AnnouncementController::class, 'sho
 
 Route::get('/categories/{category}', [CategoryController::class, 'show'])
     ->name('categories.show');
+
+Route::get('/lavora-con-noi', [WorkWithUsController::class, 'create'])
+    ->middleware('auth')
+    ->name('work-with-us.create');
+
+Route::post('/lavora-con-noi', [WorkWithUsController::class, 'store'])
+    ->middleware('auth')
+    ->name('work-with-us.store');
+
+Route::get('/revisor', [RevisorController::class, 'index'])
+    ->middleware('auth')
+    ->name('revisor.index');
+
+Route::patch('/revisor/announcements/{announcement}/accept', [RevisorController::class, 'accept'])
+    ->middleware('auth')
+    ->name('revisor.announcements.accept');
+
+Route::patch('/revisor/announcements/{announcement}/reject', [RevisorController::class, 'reject'])
+    ->middleware('auth')
+    ->name('revisor.announcements.reject');
+
+Route::patch('/revisor/undo', [RevisorController::class, 'undo'])
+    ->middleware('auth')
+    ->name('revisor.undo');

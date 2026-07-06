@@ -14,8 +14,12 @@
         <nav class="nav">
             <a href="{{ route('announcements.index') }}">Tutti gli annunci</a>
             <a href="{{ route('announcements.create') }}">Inserisci annuncio</a>
+            <a href="{{ route('work-with-us.create') }}">Lavora con noi</a>
 
             @auth
+                @if (auth()->user()->is_revisor)
+                    <a href="{{ route('revisor.index') }}">Area revisore</a>
+                @endif
                 <span class="auth-status">Sei loggato</span>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
