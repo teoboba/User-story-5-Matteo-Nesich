@@ -9,12 +9,14 @@ class HomeController extends Controller
 {
     public function index(): View
     {
-        $latestAnnouncements = Announcement::with('category')
-            ->where('is_accepted', true)
-            ->latest()
-            ->take(6)
+        $latestAnnouncements = Announcement::where('is_accepted', true)
+            ->with('category')
+            ->orderBy('created_at', 'desc')
+            ->limit(6)
             ->get();
 
-        return view('home', compact('latestAnnouncements'));
+        return view('home', [
+            'latestAnnouncements' => $latestAnnouncements,
+        ]);
     }
 }

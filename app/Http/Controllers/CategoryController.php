@@ -12,9 +12,12 @@ class CategoryController extends Controller
         $announcements = $category->announcements()
             ->with('category')
             ->where('is_accepted', true)
-            ->latest()
+            ->orderBy('created_at', 'desc')
             ->paginate(12);
 
-        return view('categories.show', compact('category', 'announcements'));
+        return view('categories.show', [
+            'category' => $category,
+            'announcements' => $announcements,
+        ]);
     }
 }

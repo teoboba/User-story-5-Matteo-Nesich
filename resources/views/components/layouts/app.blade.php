@@ -12,6 +12,11 @@
         <a class="brand" href="{{ route('home') }}">Presto</a>
 
         <nav class="nav">
+            <form method="GET" action="{{ route('search.index') }}" class="nav-search">
+                <input type="search" name="q" value="{{ request('q') }}" placeholder="Cerca annunci">
+                <button type="submit">Cerca</button>
+            </form>
+
             <a href="{{ route('announcements.index') }}">Tutti gli annunci</a>
             <a href="{{ route('announcements.create') }}">Inserisci annuncio</a>
             <a href="{{ route('work-with-us.create') }}">Lavora con noi</a>

@@ -59,6 +59,28 @@ a {
     font-weight: 700;
 }
 
+.nav-search {
+    display: flex;
+    min-width: min(100%, 300px);
+}
+
+.nav-search input {
+    border-radius: 8px 0 0 8px;
+    min-width: 0;
+}
+
+.nav-search button {
+    background: #ffff00;
+    border: 1px solid #111827;
+    border-left: 0;
+    border-radius: 0 8px 8px 0;
+    color: #111827;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 800;
+    padding: 0 14px;
+}
+
 .auth-status {
     background: #ffff00;
     border: 1px solid #111827;
@@ -209,6 +231,24 @@ h1 {
 .empty-state p {
     color: #475569;
     font-size: 1.05rem;
+    margin: 0;
+}
+
+.search-panel {
+    align-items: end;
+    background: #ffffff;
+    border: 1px solid #e5e2d8;
+    border-radius: 8px;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: minmax(220px, 1fr) auto;
+    max-width: 760px;
+    padding: clamp(20px, 4vw, 32px);
+}
+
+.result-count {
+    color: #334155;
+    font-weight: 800;
     margin: 0;
 }
 
@@ -446,6 +486,30 @@ textarea {
 
     .nav {
         justify-content: flex-start;
+    }
+
+    .nav-search,
+    .search-panel {
+        width: 100%;
+    }
+
+    .nav-search {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .search-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-search input {
+        border-radius: 8px;
+    }
+
+    .nav-search button {
+        border: 1px solid #111827;
+        border-radius: 8px;
+        padding: 12px 14px;
     }
 
     .detail-layout {

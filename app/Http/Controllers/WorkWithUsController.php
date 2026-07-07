@@ -21,8 +21,11 @@ class WorkWithUsController extends Controller
             'message' => ['required', 'string', 'min:10', 'max:1000'],
         ]);
 
-        Mail::to(config('mail.from.address'))
-            ->send(new RevisorRequestMail($request->user(), $validated['message']));
+        $user = $request->user();
+        $message = $validated['message'];
+        $adminEmail = config('mail.from.address');
+
+        Mail::to($adminEmail)->send(new RevisorRequestMail($user, $message));
 
         return redirect()
             ->route('work-with-us.create')

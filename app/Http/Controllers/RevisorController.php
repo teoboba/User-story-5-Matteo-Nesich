@@ -9,28 +9,45 @@ use Illuminate\View\View;
 
 class RevisorController extends Controller
 {
-    private function authorizeRevisor(Request $request): void
-    {
-        abort_unless($request->user()?->is_revisor, 403);
-    }
-
     public function index(Request $request): View
     {
-        $this->authorizeRevisor($request);
+        $user = $request->user();
+
+        if (! $user->is_revisor) {
+            abort(403);
+        }
 
         $announcement = Announcement::with('category', 'user')
             ->whereNull('is_accepted')
-            ->oldest()
+            ->orderBy('created_at', 'asc')
             ->first();
 
-        return view('revisor.index', compact('announcement'));
+        return view('revisor.index', [
+            'announcement' => $announcement,
+        ]);
     }
 
     public function accept(Request $request, Announcement $announcement): RedirectResponse
     {
-        $this->authorizeRevisor($request);
+        $user = $request->user();
 
-        $this->review($request, $announcement, true);
+        if (! $user->is_revisor) {
+            abort(403);
+        }
+
+        if (! is_null($announcement->is_accepted)) {
+            abort(404);
+        }
+
+        $announcement->is_accepted = true;
+        $announcement->revisor_id = $user->id;
+        $announcement->reviewed_at = now();
+        $announcement->save();
+
+        $request->session()->put('last_revision', [
+            'announcement_id' => $announcement->id,
+            'action' => 'accepted',
+        ]);
 
         return redirect()
             ->route('revisor.index')
@@ -39,9 +56,25 @@ class RevisorController extends Controller
 
     public function reject(Request $request, Announcement $announcement): RedirectResponse
     {
-        $this->authorizeRevisor($request);
+        $user = $request->user();
 
-        $this->review($request, $announcement, false);
+        if (! $user->is_revisor) {
+            abort(403);
+        }
+
+        if (! is_null($announcement->is_accepted)) {
+            abort(404);
+        }
+
+        $announcement->is_accepted = false;
+        $announcement->revisor_id = $user->id;
+        $announcement->reviewed_at = now();
+        $announcement->save();
+
+        $request->session()->put('last_revision', [
+            'announcement_id' => $announcement->id,
+            'action' => 'rejected',
+        ]);
 
         return redirect()
             ->route('revisor.index')
@@ -50,7 +83,11 @@ class RevisorController extends Controller
 
     public function undo(Request $request): RedirectResponse
     {
-        $this->authorizeRevisor($request);
+        $user = $request->user();
+
+        if (! $user->is_revisor) {
+            abort(403);
+        }
 
         $lastRevision = $request->session()->pull('last_revision');
 
@@ -62,36 +99,19 @@ class RevisorController extends Controller
 
         $announcement = Announcement::find($lastRevision['announcement_id']);
 
-        if (! $announcement || $announcement->revisor_id !== $request->user()->id) {
+        if (! $announcement || $announcement->revisor_id !== $user->id) {
             return redirect()
                 ->route('revisor.index')
                 ->with('error', 'Ultima operazione non trovata.');
         }
 
-        $announcement->update([
-            'is_accepted' => null,
-            'revisor_id' => null,
-            'reviewed_at' => null,
-        ]);
+        $announcement->is_accepted = null;
+        $announcement->revisor_id = null;
+        $announcement->reviewed_at = null;
+        $announcement->save();
 
         return redirect()
             ->route('revisor.index')
             ->with('success', 'Ultima operazione annullata.');
-    }
-
-    private function review(Request $request, Announcement $announcement, bool $accepted): void
-    {
-        abort_unless(is_null($announcement->is_accepted), 404);
-
-        $announcement->update([
-            'is_accepted' => $accepted,
-            'revisor_id' => $request->user()->id,
-            'reviewed_at' => now(),
-        ]);
-
-        $request->session()->put('last_revision', [
-            'announcement_id' => $announcement->id,
-            'action' => $accepted ? 'accepted' : 'rejected',
-        ]);
     }
 }
