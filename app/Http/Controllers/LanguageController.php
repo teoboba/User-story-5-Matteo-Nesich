@@ -3,11 +3,10 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Http\RedirectResponse;
 
 class LanguageController extends Controller
 {
-    public function change(Request $request, string $locale): RedirectResponse
+    public function change(Request $request, $locale)
     {
         if ($locale !== 'it' && $locale !== 'en') {
             abort(404);

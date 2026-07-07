@@ -4,12 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Announcement;
 use Illuminate\Http\Request;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\View\View;
 
 class RevisorController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request)
     {
         $user = $request->user();
 
@@ -17,8 +15,7 @@ class RevisorController extends Controller
             abort(403);
         }
 
-        $announcement = Announcement::with('category', 'user')
-            ->whereNull('is_accepted')
+        $announcement = Announcement::whereNull('is_accepted')
             ->orderBy('created_at', 'asc')
             ->first();
 
@@ -27,7 +24,7 @@ class RevisorController extends Controller
         ]);
     }
 
-    public function accept(Request $request, Announcement $announcement): RedirectResponse
+    public function accept(Request $request, Announcement $announcement)
     {
         $user = $request->user();
 
@@ -54,7 +51,7 @@ class RevisorController extends Controller
             ->with('success', __('ui.ad_accepted'));
     }
 
-    public function reject(Request $request, Announcement $announcement): RedirectResponse
+    public function reject(Request $request, Announcement $announcement)
     {
         $user = $request->user();
 
@@ -81,7 +78,7 @@ class RevisorController extends Controller
             ->with('success', __('ui.ad_rejected'));
     }
 
-    public function undo(Request $request): RedirectResponse
+    public function undo(Request $request)
     {
         $user = $request->user();
 

@@ -3,14 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
-use Illuminate\View\View;
 
 class CategoryController extends Controller
 {
-    public function show(Category $category): View
+    public function show(Category $category)
     {
         $announcements = $category->announcements()
-            ->with('category')
             ->where('is_accepted', true)
             ->orderBy('created_at', 'desc')
             ->paginate(12);

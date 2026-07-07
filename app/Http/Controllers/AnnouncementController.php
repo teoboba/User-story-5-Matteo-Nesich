@@ -3,14 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Announcement;
-use Illuminate\View\View;
 
 class AnnouncementController extends Controller
 {
-    public function index(): View
+    public function index()
     {
         $announcements = Announcement::where('is_accepted', true)
-            ->with('category')
             ->orderBy('created_at', 'desc')
             ->paginate(12);
 
@@ -19,18 +17,16 @@ class AnnouncementController extends Controller
         ]);
     }
 
-    public function create(): View
+    public function create()
     {
         return view('announcements.create');
     }
 
-    public function show(Announcement $announcement): View
+    public function show(Announcement $announcement)
     {
         if (! $announcement->is_accepted) {
             abort(404);
         }
-
-        $announcement->load('category', 'user');
 
         return view('announcements.show', [
             'announcement' => $announcement,

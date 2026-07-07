@@ -4,13 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Models\Announcement;
 use Illuminate\Http\Request;
-use Illuminate\View\View;
 
 class SearchController extends Controller
 {
-    public function index(Request $request): View
+    public function index(Request $request)
     {
-        $search = trim((string) $request->query('q', ''));
+        $search = $request->q;
+
+        if ($search === null) {
+            $search = '';
+        }
+
+        $search = trim($search);
 
         if ($search === '') {
             $announcements = Announcement::where('id', 0)->paginate(12);
@@ -22,15 +27,20 @@ class SearchController extends Controller
         }
 
         $announcements = Announcement::where('is_accepted', true)
-            ->with('category')
+            ->join('categories', 'announcements.category_id', '=', 'categories.id')
+            ->select('announcements.*')
             ->where(function ($query) use ($search) {
-                $query->whereFullText(['title', 'description'], $search);
+                $query->whereRaw(
+                    'MATCH(announcements.title, announcements.description) AGAINST (? IN NATURAL LANGUAGE MODE)',
+                    [$search]
+                );
 
-                $query->orWhereHas('category', function ($categoryQuery) use ($search) {
-                    $categoryQuery->whereFullText('name', $search);
-                });
+                $query->orWhereRaw(
+                    'MATCH(categories.name) AGAINST (? IN NATURAL LANGUAGE MODE)',
+                    [$search]
+                );
             })
-            ->orderBy('created_at', 'desc')
+            ->orderBy('announcements.created_at', 'desc')
             ->paginate(12);
 
         $announcements->withQueryString();

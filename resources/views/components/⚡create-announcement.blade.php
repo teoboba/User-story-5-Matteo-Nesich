@@ -6,22 +6,22 @@ use Livewire\Component;
 
 new class extends Component
 {
-    public string $title = '';
+    public $title = '';
 
-    public string $price = '';
+    public $price = '';
 
-    public string $description = '';
+    public $description = '';
 
-    public string $category_id = '';
+    public $category_id = '';
 
     public $categories;
 
-    public function mount(): void
+    public function mount()
     {
         $this->categories = Category::orderBy('name')->get();
     }
 
-    public function save(): void
+    public function save()
     {
         $validated = $this->validate([
             'title' => ['required', 'string', 'max:255'],

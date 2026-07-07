@@ -3,17 +3,14 @@
 namespace App\Console\Commands;
 
 use App\Models\User;
-use Illuminate\Console\Attributes\Description;
-use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 
-#[Signature('presto:make-user-revisor {email : Email dell\'utente da rendere revisore}')]
-#[Description('Rende revisore un utente registrato su Presto')]
 class MakeUserRevisor extends Command
 {
-    /**
-     * Execute the console command.
-     */
+    protected $signature = 'presto:make-user-revisor {email : Email dell\'utente da rendere revisore}';
+
+    protected $description = 'Rende revisore un utente registrato su Presto';
+
     public function handle()
     {
         $user = User::where('email', $this->argument('email'))->first();
@@ -30,7 +27,8 @@ class MakeUserRevisor extends Command
             return self::SUCCESS;
         }
 
-        $user->update(['is_revisor' => true]);
+        $user->is_revisor = true;
+        $user->save();
 
         $this->info("{$user->name} ora e revisore.");
 

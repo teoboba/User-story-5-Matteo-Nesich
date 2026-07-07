@@ -1,45 +1,27 @@
 <?php
 
 use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
-    public function up(): void
+    public function up()
     {
         if (DB::connection()->getDriverName() === 'sqlite') {
             return;
         }
 
-        Schema::table('announcements', function (Blueprint $table) {
-            $table->fullText(['title', 'description'], 'announcements_title_description_fulltext');
-        });
-
-        Schema::table('categories', function (Blueprint $table) {
-            $table->fullText('name', 'categories_name_fulltext');
-        });
+        DB::statement('ALTER TABLE announcements ADD FULLTEXT INDEX announcements_title_description_fulltext (title, description)');
+        DB::statement('ALTER TABLE categories ADD FULLTEXT INDEX categories_name_fulltext (name)');
     }
 
-    /**
-     * Reverse the migrations.
-     */
-    public function down(): void
+    public function down()
     {
         if (DB::connection()->getDriverName() === 'sqlite') {
             return;
         }
 
-        Schema::table('announcements', function (Blueprint $table) {
-            $table->dropFullText('announcements_title_description_fulltext');
-        });
-
-        Schema::table('categories', function (Blueprint $table) {
-            $table->dropFullText('categories_name_fulltext');
-        });
+        DB::statement('ALTER TABLE announcements DROP INDEX announcements_title_description_fulltext');
+        DB::statement('ALTER TABLE categories DROP INDEX categories_name_fulltext');
     }
 };
