@@ -1,14 +1,14 @@
 <x-layouts.app title="{{ $category->name }} - Presto">
     <section class="content-section">
         <div class="section-heading compact-heading">
-            <p class="eyebrow">Categoria</p>
+            <p class="eyebrow">{{ __('ui.category') }}</p>
             <h1>{{ $category->name }}</h1>
         </div>
 
         @if ($announcements->isEmpty())
             <div class="empty-state">
-                <p>Non ci sono ancora annunci in questa categoria.</p>
-                <a class="primary-button" href="{{ route('announcements.index') }}">Torna agli annunci</a>
+                <p>{{ __('ui.no_category_ads') }}</p>
+                <a class="primary-button" href="{{ route('announcements.index') }}">{{ __('ui.back_to_ads') }}</a>
             </div>
         @else
             <div class="announcement-grid">
@@ -17,7 +17,7 @@
                         <a href="{{ route('announcements.show', $announcement) }}">
                             <span class="category-pill">{{ $announcement->category->name }}</span>
                             <h2>{{ $announcement->title }}</h2>
-                            <p class="price">{{ number_format($announcement->price, 2, ',', '.') }} euro</p>
+                            <p class="price">{{ number_format($announcement->price, 2, ',', '.') }} {{ __('ui.price_currency') }}</p>
                         </a>
                     </article>
                 @endforeach

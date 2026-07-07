@@ -91,6 +91,25 @@ a {
     padding: 7px 11px;
 }
 
+.language-switcher {
+    display: flex;
+    gap: 6px;
+}
+
+.language-switcher a {
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    color: #111827;
+    font-size: 0.86rem;
+    font-weight: 900;
+    padding: 6px 10px;
+}
+
+.language-switcher a.active {
+    background: #ffff00;
+    border-color: #111827;
+}
+
 .link-button {
     background: none;
     border: 0;

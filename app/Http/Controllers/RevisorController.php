@@ -51,7 +51,7 @@ class RevisorController extends Controller
 
         return redirect()
             ->route('revisor.index')
-            ->with('success', 'Annuncio accettato.');
+            ->with('success', __('ui.ad_accepted'));
     }
 
     public function reject(Request $request, Announcement $announcement): RedirectResponse
@@ -78,7 +78,7 @@ class RevisorController extends Controller
 
         return redirect()
             ->route('revisor.index')
-            ->with('success', 'Annuncio rifiutato.');
+            ->with('success', __('ui.ad_rejected'));
     }
 
     public function undo(Request $request): RedirectResponse
@@ -94,7 +94,7 @@ class RevisorController extends Controller
         if (! $lastRevision) {
             return redirect()
                 ->route('revisor.index')
-                ->with('error', 'Non ci sono operazioni da annullare.');
+                ->with('error', __('ui.no_undo'));
         }
 
         $announcement = Announcement::find($lastRevision['announcement_id']);
@@ -102,7 +102,7 @@ class RevisorController extends Controller
         if (! $announcement || $announcement->revisor_id !== $user->id) {
             return redirect()
                 ->route('revisor.index')
-                ->with('error', 'Ultima operazione non trovata.');
+                ->with('error', __('ui.undo_not_found'));
         }
 
         $announcement->is_accepted = null;
@@ -112,6 +112,6 @@ class RevisorController extends Controller
 
         return redirect()
             ->route('revisor.index')
-            ->with('success', 'Ultima operazione annullata.');
+            ->with('success', __('ui.undo_done'));
     }
 }

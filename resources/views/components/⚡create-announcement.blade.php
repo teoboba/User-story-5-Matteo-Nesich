@@ -39,7 +39,7 @@ new class extends Component
         ]);
 
         $this->reset('title', 'price', 'description', 'category_id');
-        session()->flash('success', 'Annuncio inserito correttamente.');
+        session()->flash('success', __('ui.ad_created'));
     }
 };
 ?>
@@ -51,21 +51,21 @@ new class extends Component
 
     <form wire:submit="save" class="form">
         <label>
-            Titolo
+            {{ __('ui.title') }}
             <input type="text" wire:model.blur="title" placeholder="Es. Scrivania in legno">
             @error('title') <span class="error">{{ $message }}</span> @enderror
         </label>
 
         <label>
-            Prezzo
+            {{ __('ui.price') }}
             <input type="number" step="0.01" min="0" wire:model.blur="price" placeholder="Es. 49.90">
             @error('price') <span class="error">{{ $message }}</span> @enderror
         </label>
 
         <label>
-            Categoria
+            {{ __('ui.category') }}
             <select wire:model.blur="category_id">
-                <option value="">Scegli una categoria</option>
+                <option value="">{{ __('ui.choose_category') }}</option>
                 @foreach ($categories as $category)
                     <option value="{{ $category->id }}">{{ $category->name }}</option>
                 @endforeach
@@ -74,13 +74,13 @@ new class extends Component
         </label>
 
         <label>
-            Descrizione
+            {{ __('ui.description') }}
             <textarea rows="6" wire:model.blur="description" placeholder="Descrivi lo stato dell'oggetto e le informazioni utili"></textarea>
             @error('description') <span class="error">{{ $message }}</span> @enderror
         </label>
 
         <button type="submit" class="primary-button" wire:loading.attr="disabled">
-            Inserisci annuncio
+            {{ __('ui.create_ad') }}
         </button>
     </form>
 </div>

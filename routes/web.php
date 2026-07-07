@@ -3,12 +3,16 @@
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\RevisorController;
 use App\Http\Controllers\SearchController;
 use App\Http\Controllers\WorkWithUsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::get('/language/{locale}', [LanguageController::class, 'change'])
+    ->name('language.change');
 
 Route::get('/announcements', [AnnouncementController::class, 'index'])
     ->name('announcements.index');

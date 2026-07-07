@@ -2,13 +2,13 @@
     <section class="detail-layout">
         <div class="placeholder-carousel" aria-label="Foto segnaposto dell'annuncio">
             <div class="placeholder-slide">
-                <span>Foto 1</span>
+                <span>{{ __('ui.photo') }} 1</span>
             </div>
             <div class="placeholder-slide">
-                <span>Foto 2</span>
+                <span>{{ __('ui.photo') }} 2</span>
             </div>
             <div class="placeholder-slide">
-                <span>Foto 3</span>
+                <span>{{ __('ui.photo') }} 3</span>
             </div>
         </div>
 
@@ -18,15 +18,15 @@
             </a>
 
             <h1>{{ $announcement->title }}</h1>
-            <p class="detail-price">{{ number_format($announcement->price, 2, ',', '.') }} euro</p>
+            <p class="detail-price">{{ number_format($announcement->price, 2, ',', '.') }} {{ __('ui.price_currency') }}</p>
 
             <div class="detail-meta">
-                <span>Pubblicato da {{ $announcement->user->name }}</span>
+                <span>{{ __('ui.published_by') }} {{ $announcement->user->name }}</span>
                 <span>{{ $announcement->created_at->format('d/m/Y') }}</span>
             </div>
 
             <div class="description-box">
-                <h2>Descrizione</h2>
+                <h2>{{ __('ui.description') }}</h2>
                 <p>{{ $announcement->description }}</p>
             </div>
         </article>

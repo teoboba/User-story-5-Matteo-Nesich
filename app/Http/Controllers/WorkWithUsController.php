@@ -29,6 +29,6 @@ class WorkWithUsController extends Controller
 
         return redirect()
             ->route('work-with-us.create')
-            ->with('success', 'Richiesta inviata correttamente.');
+            ->with('success', __('ui.request_sent'));
     }
 }
