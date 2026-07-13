@@ -4,6 +4,7 @@ return [
     'search_ads' => 'Cerca annunci',
     'search' => 'Cerca',
     'all_ads' => 'Tutti gli annunci',
+    'categories' => 'Categorie',
     'create_ad' => 'Inserisci annuncio',
     'work_with_us' => 'Lavora con noi',
     'revisor_area' => 'Area revisore',

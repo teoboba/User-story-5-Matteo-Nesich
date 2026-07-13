@@ -53,10 +53,56 @@ a {
 }
 
 .nav a,
-.link-button {
+.link-button,
+.nav-dropdown-trigger {
     color: #334155;
     font: inherit;
     font-weight: 700;
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown-trigger {
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 0;
+}
+
+.nav-dropdown-trigger::after {
+    content: " v";
+    font-size: 0.78rem;
+}
+
+.nav-dropdown-menu {
+    background: #ffffff;
+    border: 1px solid #e5e2d8;
+    border-radius: 8px;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+    display: none;
+    gap: 8px;
+    left: 0;
+    min-width: 190px;
+    padding: 10px;
+    position: absolute;
+    top: calc(100% + 10px);
+    z-index: 10;
+}
+
+.nav-dropdown:hover .nav-dropdown-menu,
+.nav-dropdown:focus-within .nav-dropdown-menu {
+    display: grid;
+}
+
+.nav-dropdown-menu a {
+    border-radius: 6px;
+    padding: 8px 10px;
+}
+
+.nav-dropdown-menu a:hover {
+    background: #f7f7f4;
 }
 
 .nav-search {
@@ -119,6 +165,34 @@ a {
 
 .page {
     padding: clamp(28px, 6vw, 72px) clamp(18px, 5vw, 72px);
+}
+
+.site-footer {
+    align-items: center;
+    background: #111827;
+    color: #ffffff;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    justify-content: space-between;
+    padding: 24px clamp(18px, 5vw, 72px);
+}
+
+.site-footer p {
+    font-size: 1.1rem;
+    font-weight: 900;
+    margin: 0;
+}
+
+.footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.footer-nav a {
+    color: #ffffff;
+    font-weight: 800;
 }
 
 .hero {
@@ -505,6 +579,15 @@ textarea {
 
     .nav {
         justify-content: flex-start;
+    }
+
+    .nav-dropdown,
+    .nav-dropdown-menu {
+        width: 100%;
+    }
+
+    .nav-dropdown-menu {
+        position: static;
     }
 
     .nav-search,

@@ -4,6 +4,7 @@ return [
     'search_ads' => 'Search ads',
     'search' => 'Search',
     'all_ads' => 'All ads',
+    'categories' => 'Categories',
     'create_ad' => 'Create ad',
     'work_with_us' => 'Work with us',
     'revisor_area' => 'Reviewer area',
