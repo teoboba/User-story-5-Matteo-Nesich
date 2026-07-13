@@ -25,17 +25,7 @@
             </div>
         @else
             <article class="review-panel">
-                <div class="placeholder-carousel" aria-label="Foto segnaposto dell'annuncio">
-                    <div class="placeholder-slide">
-                        <span>{{ __('ui.photo') }} 1</span>
-                    </div>
-                    <div class="placeholder-slide">
-                        <span>{{ __('ui.photo') }} 2</span>
-                    </div>
-                    <div class="placeholder-slide">
-                        <span>{{ __('ui.photo') }} 3</span>
-                    </div>
-                </div>
+                <x-announcement-gallery :announcement="$announcement" />
 
                 <div class="detail-panel">
                     <span class="category-pill">{{ $announcement->category->name }}</span>

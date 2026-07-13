@@ -36,4 +36,9 @@ class Announcement extends Model
     {
         return $this->belongsTo(User::class, 'revisor_id');
     }
+
+    public function images()
+    {
+        return $this->hasMany(AnnouncementImage::class);
+    }
 }

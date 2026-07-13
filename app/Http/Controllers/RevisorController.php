@@ -19,6 +19,10 @@ class RevisorController extends Controller
             ->orderBy('created_at', 'asc')
             ->first();
 
+        if ($announcement) {
+            $announcement->load('images');
+        }
+
         return view('revisor.index', [
             'announcement' => $announcement,
         ]);

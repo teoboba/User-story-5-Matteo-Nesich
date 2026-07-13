@@ -24,6 +24,8 @@ class AnnouncementController extends Controller
 
     public function show(Announcement $announcement)
     {
+        $announcement->load('images');
+
         if (! $announcement->is_accepted) {
             abort(404);
         }

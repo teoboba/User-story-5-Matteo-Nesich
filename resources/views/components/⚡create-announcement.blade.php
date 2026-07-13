@@ -3,9 +3,12 @@
 use App\Models\Announcement;
 use App\Models\Category;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 
 new class extends Component
 {
+    use WithFileUploads;
+
     public $title = '';
 
     public $price = '';
@@ -13,6 +16,8 @@ new class extends Component
     public $description = '';
 
     public $category_id = '';
+
+    public $photos = [];
 
     public $categories;
 
@@ -28,9 +33,11 @@ new class extends Component
             'price' => ['required', 'numeric', 'min:0'],
             'description' => ['required', 'string', 'min:10'],
             'category_id' => ['required', 'exists:categories,id'],
+            'photos' => ['nullable', 'array'],
+            'photos.*' => ['image', 'max:2048'],
         ]);
 
-        Announcement::create([
+        $announcement = Announcement::create([
             'title' => $validated['title'],
             'price' => $validated['price'],
             'description' => $validated['description'],
@@ -38,8 +45,22 @@ new class extends Component
             'user_id' => auth()->id(),
         ]);
 
-        $this->reset('title', 'price', 'description', 'category_id');
+        foreach ($this->photos as $photo) {
+            $path = $photo->store('announcements', 'public');
+
+            $announcement->images()->create([
+                'path' => $path,
+            ]);
+        }
+
+        $this->reset('title', 'price', 'description', 'category_id', 'photos');
         session()->flash('success', __('ui.ad_created'));
+    }
+
+    public function removePhoto($index)
+    {
+        unset($this->photos[$index]);
+        $this->photos = array_values($this->photos);
     }
 };
 ?>
@@ -78,6 +99,25 @@ new class extends Component
             <textarea rows="6" wire:model.blur="description" placeholder="Descrivi lo stato dell'oggetto e le informazioni utili"></textarea>
             @error('description') <span class="error">{{ $message }}</span> @enderror
         </label>
+
+        <label>
+            {{ __('ui.photos') }}
+            <input type="file" wire:model="photos" accept="image/*" multiple>
+            @error('photos.*') <span class="error">{{ $message }}</span> @enderror
+        </label>
+
+        @if ($photos)
+            <div class="photo-preview-grid">
+                @foreach ($photos as $index => $photo)
+                    <div class="photo-preview-card">
+                        <img src="{{ $photo->temporaryUrl() }}" alt="{{ __('ui.photo_preview') }}">
+                        <button type="button" class="danger-button" wire:click="removePhoto({{ $index }})">
+                            {{ __('ui.remove_photo') }}
+                        </button>
+                    </div>
+                @endforeach
+            </div>
+        @endif
 
         <button type="submit" class="primary-button" wire:loading.attr="disabled">
             {{ __('ui.create_ad') }}

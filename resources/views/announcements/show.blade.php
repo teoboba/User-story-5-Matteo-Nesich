@@ -1,16 +1,6 @@
 <x-layouts.app title="{{ $announcement->title }} - Presto">
     <section class="detail-layout">
-        <div class="placeholder-carousel" aria-label="Foto segnaposto dell'annuncio">
-            <div class="placeholder-slide">
-                <span>{{ __('ui.photo') }} 1</span>
-            </div>
-            <div class="placeholder-slide">
-                <span>{{ __('ui.photo') }} 2</span>
-            </div>
-            <div class="placeholder-slide">
-                <span>{{ __('ui.photo') }} 3</span>
-            </div>
-        </div>
+        <x-announcement-gallery :announcement="$announcement" />
 
         <article class="detail-panel">
             <a class="category-pill" href="{{ route('categories.show', $announcement->category) }}">
